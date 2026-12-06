@@ -1,0 +1,40 @@
+{
+  "name": "stock_app",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "stock-market",
+    "simulator",
+    "trading",
+    "nodejs",
+    "express",
+    "socket.io",
+    "mysql",
+    "nifty50",
+    "backtesting"
+  ],
+  "author": "Jeet Shah (https://github.com/fire-beast)",
+  "license": "ISC",
+  "description": "Virtual stock market simulator: live price engine, order book, portfolio, news-driven prices, NIFTY 50 price prediction and strategy backtesting.",
+  "dependencies": {
+    "axios": "^1.8.4",
+    "body-parser": "^1.20.3",
+    "cors": "^2.8.5",
+    "crypto": "^1.0.1",
+    "csv-parser": "^3.0.0",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "multer": "^1.4.5-lts.1",
+    "mysql": "^2.18.1",
+    "node-fetch": "^3.3.2",
+    "node-notifier": "^10.0.1",
+    "nodemailer": "^6.10.0",
+    "socket.io": "^4.8.1",
+    "undici": "^7.3.0",
+    "uuid": "^11.0.2",
+    "ws": "^8.18.1"
+  }
+}

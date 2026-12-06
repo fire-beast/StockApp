@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Market Simulator</title>
+  <link rel="stylesheet" href="css/index.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.development.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.development.min.js"></script>
+  
+  <script src="https://cdn.canvasjs.com/canvasjs.min.js"></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <!-- Header with Cash Balance -->
+  <div class="header">
+    <div id="portfolio-summary">
+      <span>Total Invested: <span id="total-invested">$0</span></span> |
+      <span>Current P&L: <span id="current-pnl" style="color: green;">$0</span></span> |
+  </div>
+  <div id="profileButton" class="profile-btn">Profile</div>
+
+  <!-- Profile Dropdown -->
+  <div id="profileDropdown" class="profile-dropdown">
+      <p id="profileUsername"></p>
+      <p id="profileEmail"></p>
+  </div>
+    <div id="availableCash">Cash: $5000</div>
+    <button id="feeStructbtn">Fee Structure</button>
+    <div id="light-dark"></div>
+  </div>
+  <!-- Stock Table -->
+<div class="container">
+  <h2>Available Stocks</h2>
+  <table id="companyTable">
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>Price</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <!-- Updated to use 'availableStocksBody' -->
+    <tbody id="availableStocksBody"></tbody>
+  </table>
+
+</html>
+  <!-- Aligning the button after the table -->
+  <div class="button-container">
+    <button id="viewDashboardButton" onclick="window.location.href='dashboard.html'">View Dashboard</button>
+  </div>
+</div>
+
+  <!-- Chart Section -->
+  <div class="container">
+    <label for="companySelect">Select Company for Graph:</label>
+    <select id="companySelect">
+      <option value="">Select a Company</option>
+      <option value="IronOre">IronOre</option>
+      <option value="Vedant Institute">Vedant Institute</option>
+      <option value="Ramesh Retail">Ramesh Retail</option>
+      <option value="Global Link ISP">Global Link ISP</option>
+      <option value="AI Nexus Technologies">AI Nexus Technologies</option>
+      <option value="InfoTech Technologies">InfoTech Technologies</option>
+      <option value="Avro India Limited">Avro India Limited</option>
+      <option value="Falcon Biotech">Falcon Biotech</option>
+      <option value="Tomato">Tomato</option>
+      <option value="Transworld Energy">Transworld Energy</option>
+    </select>
+    <button id="showGraph">Show Graph</button>
+    <div id="chartContainer" style="height: 400px; width: 100%;"></div>
+  </div>
+  <br>
+
+  <!-- Portfolio Section -->
+  <div class="container">
+    <h2>Your Portfolio</h2>
+    <table id="portfolioTable">
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Quantity</th>
+          <th>Total Value</th>
+        </tr>
+      </thead>
+      <tbody id="portfolioBody"></tbody>
+    </table>
+    <div class="button-container">
+      <button id="checkStrengthButton">Check Portfolio Strength</button>
+    </div>
+    
+    <p id="portfolioStrength"></p> <!-- Display Strength -->
+    
+  </div>
+  <div class="transactions-container">
+  <!-- Transactions Section -->
+  <h2>my Transactions</h2>
+  <table id="transactionsTable" style="display:none;">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Type</th>
+        <th>Company</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody id="transactionsBody"></tbody>
+  </table>
+  <div class="button-container">
+    <button id="toggleTransactionsButton" onclick="toggleTransactionsVisibility()">Hide Transactions</button>
+  </div>
+</div>
+  <h2>Order Book</h2>
+<select id="companySelectOrder" onchange="fetchOrderBook(this.value)">
+  <option value="">Select a Company</option>
+  <option value="IronOre">IronOre</option>
+  <option value="Vedant Institute">Vedant Institute</option>
+  <option value="Ramesh Retail">Ramesh Retail</option>
+  <option value="Global Link ISP">Global Link ISP</option>
+  <option value="AI Nexus Technologies">AI Nexus Technologies</option>
+  <option value="InfoTech Technologies">InfoTech Technologies</option>
+</select>
+
+<div class="order-book">
+  <h3>Buy Orders</h3>
+  <table id="buyOrdersTable"></table>
+  <h3>Sell Orders</h3>
+  <table id="sellOrdersTable"></table>
+</div>
+<button onclick="placeOrder(document.getElementById('companySelectOrder').value, 'buy')">Place Buy Order</button>
+<button onclick="placeOrder(document.getElementById('companySelectOrder').value, 'sell')">Place Sell Order</button>
+<!-- Form for placing automatic orders -->
+<div class="automatic-order-form">
+  <h3>Set Limit Order</h3>
+  <form id="auto-trade-form">
+    <label for="company">Company:</label>
+    <select id="company" name="company" required autocomplete="off">
+      <option value="" disabled selected>Select a company</option>
+      <option value="IronOre">IronOre</option>
+      <option value="Vedant Institute">Vedant Institute</option>
+      <option value="Ramesh Retail">Ramesh Retail</option>
+      <option value="Global Link ISP">Global Link ISP</option>
+      <option value="AI Nexus Technologies">AI Nexus Technologies</option>
+      <option value="InfoTech Technologies">InfoTech Technologies</option>
+      <option value="Avro India Limited">Avro India Limited</option>
+      <option value="Falcon Biotech">Falcon Biotech</option>
+      <option value="Tomato">Tomato</option>
+      <option value="Transworld Energy">Transworld Energy</option>
+    </select>
+
+    <label for="price">Price:</label>
+    <input type="number" id="price" name="price" step="0.01" required>
+
+    <label for="quantity">Quantity:</label>
+    <input type="number" id="quantity" name="quantity" required>
+
+    <label for="type">Trade Type:</label>
+    <select id="type" name="type" required>
+      <option value="buy">Buy</option>
+      <option value="sell">Sell</option>
+    </select>
+
+    <button type="submit">Set Automatic Order</button>
+  </form>
+  <p id="confirmation-message"></p>
+</div>
+<!-- Button to open the chatbot -->
+<button id="bot-button">Bot</button>
+<button id="testAlgoBtn">Test Algo</button>
+
+<!-- Chatbot container initially hidden -->
+<div id="chatbot-container" style="display: none;">
+  <div id="chatbox">
+    <div id="messages"></div>
+  </div>
+  <input type="text" id="user-input" placeholder="Ask about stocks..." autocomplete="off">
+  <button id="send-btn">Send</button>
+</div>
+
+<div id="news-ticker" class="ticker">
+  <p id="ticker-text">Loading news...</p>
+</div>
+
+
+<button onclick="window.location.href='chat.html'" class="chat-button">
+  Open Chat
+</button>
+<br>
+<button onclick="togglePredict()">Predict Nifty50</button>
+    <div id="output"></div>
+
+    <script>
+      let isVisible = false;
+
+      function togglePredict() {
+          const outputDiv = document.getElementById('output');
+
+          if (isVisible) {
+              outputDiv.style.display = 'none';
+              isVisible = false;
+          } else {
+              fetch('/run-predict')
+                  .then(res => res.text())
+                  .then(data => {
+                      outputDiv.innerHTML = data;
+                      outputDiv.style.display = 'block';
+                      isVisible = true;
+                  })
+                  .catch(err => {
+                      outputDiv.innerText = 'Error: ' + err;
+                      outputDiv.style.display = 'block';
+                      isVisible = true;
+                  });
+          }
+      }
+  </script>
+
+<script src="LightModeToggle.js"></script>
+</body>
+</html>

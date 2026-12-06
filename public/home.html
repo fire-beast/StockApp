@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Market</title>
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+
+
+    <!-- Stock Ticker -->
+
+    <div class="ticker top-ticker">
+      <div class="ticker-wrap">
+          <div class="ticker-item">NIFTY 50 ▲ 21,350.55 (+0.45%)</div>
+          <div class="ticker-item">SENSEX ▲ 71,220.75 (+0.78%)</div>
+          <div class="ticker-item">BITCOIN ▲ $68,000 (+2.3%)</div>
+          <div class="ticker-item">MSFT ▲ 320.40</div>
+          <div class="ticker-item">AMZN ▼ 3450.85</div>
+      </div>
+  </div>
+
+
+    <!-- Homepage Content -->
+    <div class="homepage">
+        <div class="content">
+            <h2>Welcome to Virtual Stock Market!</h2>
+            <div class="container">
+                <button onclick="navigateToIndex()">📊 Stock Market Simulator</button>
+                <button onclick="navigateToCompany()">🏢 Company Introduction</button>
+                <button onclick="navigateToLearn()">📚 Learn</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <script>
+        function navigateToIndex() {
+            window.location.href = './index.html';
+        }
+
+        function navigateToCompany() {
+            window.location.href = './company.html';
+        }
+
+        function navigateToLearn() {
+            window.location.href = './learn.html';
+        }
+    </script>
+    <div class="ticker bottom-ticker">
+      <div class="ticker-wrap">
+          <div class="ticker-item">GOOGL ▲ 2835.20</div>
+          <div class="ticker-item">TSLA ▼ 765.80</div>
+          <div class="ticker-item">AMZN ▲ 3465.50</div>
+          <div class="ticker-item">MSFT ▼ 315.25</div>
+          <div class="ticker-item">AAPL ▲ 185.00</div>
+      </div>
+  </div>
+</body>
+</html>

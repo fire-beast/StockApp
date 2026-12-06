@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;600&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #000;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    overflow: hidden;
+    margin: 0;
+    position: relative;
+}
+
+/* Background Animation */
+.background-animation {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url('https://i.imgur.com/l2ALxyt.gif'); /* Same animated grid */
+    background-size: cover;
+    opacity: 0.2;
+}
+
+/* Glowing Box */
+.learn-container {
+    background: rgba(20, 20, 20, 0.95);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.9);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    width: 450px;
+    backdrop-filter: blur(5px);
+}
+
+/* Headings */
+h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: #0f0;
+    font-weight: 700;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+/* Links Styled Like Buttons */
+.learn-topic {
+    display: block;
+    background: linear-gradient(90deg, #0f0, #00ff88);
+    color: black;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 0 8px #00ff00;
+    margin: 10px 0;
+}
+
+.learn-topic:hover {
+    background: linear-gradient(90deg, #00ff88, #0f0);
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #00ff00;
+}
+
+/* Floating Particles */
+@keyframes floating-particles {
+    0% { transform: translateY(0px); opacity: 0.5; }
+    50% { transform: translateY(-10px); opacity: 1; }
+    100% { transform: translateY(0px); opacity: 0.5; }
+}
+
+.particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #00ff00;
+    border-radius: 50%;
+    animation: floating-particles 5s infinite ease-in-out;
+}
+
+/* Random Placement */
+.particle:nth-child(1) { top: 10%; left: 15%; animation-delay: 1s; }
+.particle:nth-child(2) { top: 50%; left: 80%; animation-delay: 2s; }
+.particle:nth-child(3) { top: 80%; left: 20%; animation-delay: 3s; }
+.particle:nth-child(4) { top: 40%; left: 60%; animation-delay: 4s; }
+.particle:nth-child(5) { top: 70%; left: 90%; animation-delay: 5s; }
+/* Stock Market Tickers */
+.ticker {
+    width: 100%;
+    overflow: hidden;
+    background: #111;
+    padding: 10px 0;
+    position: absolute;
+    white-space: nowrap;
+}
+
+.ticker-wrap {
+    display: flex;
+    animation: ticker-horizontal 10s linear infinite;
+}
+
+.ticker-item {
+    color: #0f0;
+    font-weight: bold;
+    padding: 0 20px;
+}
+
+/* Horizontal Ticker Animation */
+@keyframes ticker-horizontal {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Positioning the tickers */
+.top-ticker { top: 0; }
+.bottom-ticker { bottom: 0; }
+

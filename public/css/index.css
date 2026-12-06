@@ -1,0 +1,524 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Quicksand', sans-serif;
+}
+.marketDashboardPlaceholder
+{
+  text-align: center;
+  margin-top: 20px;
+  flex-direction: right;
+}
+body {
+  background: #000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.button-container {
+  margin-top: 20px;
+  
+  text-align: center; /* Centers the button horizontally */
+}
+
+/* You can add further styling for the button if needed */
+#viewDashboardButton {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.container {
+  width: 80%;
+  background: #222;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9);
+}
+h1, h2 {
+  color: #0f0;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #0f0;
+  color: #000;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+button:active {
+  opacity: 0.6;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+table th, table td {
+  padding: 10px;
+  background: #333;
+  text-align: center;
+  color: #fff;
+}
+
+th {
+  background: #444;
+}
+
+#companyTable tr:hover {
+  background-color: #0f0;
+  color: #000;
+}
+
+#portfolioTable tr:hover {
+  background-color: #0f0;
+  color: #000;
+}
+#bot-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 15px;
+  background-color: #0f0;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+#bot-button:hover {
+  background-color: #0f0;
+}
+
+#chatbot-container {
+  width: 300px;
+  max-width: 100%;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  padding: 10px;
+  position: fixed;
+  bottom: 80px; /* Adjust the distance from the bottom */
+  right: 20px;
+  z-index: 1000;
+  display: none; /* Initially hidden */
+}
+
+#chatbox {
+  height: 300px;
+  overflow-y: scroll;
+  margin-bottom: 10px;
+}
+
+.message {
+  margin: 10px 0;
+  padding: 5px;
+  border-radius: 5px;
+  max-width: 80%;
+}
+
+.user-message {
+  background-color: #52e800;
+  align-self: flex-end;
+}
+
+.bot-message {
+  background-color: #000000;
+  align-self: flex-start;
+}
+
+#user-input {
+  width: 100%;
+  padding: 8px;
+  border-radius: 5px;
+}
+
+#send-btn {
+  padding: 8px;
+  background-color: #0f0;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#send-btn:hover {
+  background-color: #0f0;
+}
+
+.header {
+  position: fixed; /* Keeps it always at the top */
+  top: 0;
+  left: 0;
+  width: 100%;
+  gap: 10px;
+  background-color: black; /* Adjust as needed */
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 10px 20px;
+  z-index: 1100; /* Higher than ticker */
+}
+.hidden {
+  display: none;
+}
+#profileDropdown {
+  position: absolute;
+  top: 50px;
+  right: 10px;
+  background-color: #f9f9f9;
+  border: 1px solid #ccc;
+  padding: 10px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+/* Styling for Available Cash */
+#availableCash {
+  background-color: #00FF00;
+  color: black;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  margin-right: 20px;
+}
+
+/* Fee Structure Button */
+#feeStructureBtn {
+  background-color: #00FF00;
+  color: black;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+
+
+.header img {
+  height: 80px;
+  width: auto;
+  margin: 0 15px;
+}
+
+.header p {
+  color: #fff;
+  font-size: 2em;
+  font-weight: bold;
+}
+#chartContainer {
+  width: 100%; /* Full width of the screen */
+  height: 370px; /* Adjust height as necessary */
+  margin: 0 auto; /* Center align the chart container */
+  background-color: #222; /* Dark background color to match the container */
+  border: 2px solid #0f0; /* Green border to match the theme */
+  border-radius: 10px; /* Rounded corners */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9); /* Darker shadow for consistency */
+  padding: 0px;
+}
+
+/* Text styling to match other headings in your page */
+.canvasjs-chart-title {
+  font-family: 'Quicksand', sans-serif; /* Use the font from your index.css */
+  font-size: 1.5rem; /* Adjust the font size to match your headings */
+  color: #0f0; /* Green for the title text to match the theme */
+  font-weight: 600; /* Bold title */
+  text-align: center;
+  margin-bottom: 20px; /* Add spacing below the title */
+}
+/* Optional adjustments to match any button styles in index.css */
+select#companySelect {
+  padding: 10px;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: 1px solid #0f0; /* Green border to match the theme */
+  margin-bottom: 10px;
+  background-color: #222; /* Dark background to match the theme */
+  color: #fff; /* White text */
+}
+/* Style for the floating button */
+.floating-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #0f0;
+  color: rgb(0, 0, 0);
+  padding: 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s;
+}
+
+.floating-button:hover {
+  background-color:white;
+}
+
+/* Style for the news board */
+.news-board {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.my-transactions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin: auto;
+  width: 80%; /* Adjust width as needed */
+}
+
+.my-transactions table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.my-transactions th, .my-transactions td {
+  text-align: center;
+}
+
+.news-content {
+  background-color: black;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.news-content h2 {
+  margin-top: 0;
+}
+
+.news-content ul {
+  list-style: none;
+  padding: 0;
+}
+
+.news-content li {
+  margin: 10px 0;
+}
+
+.news-content button {
+  padding: 10px 15px;
+  border: none;
+  background-color: #dc3545;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.news-content button:hover {
+  background-color: #c82333;
+}
+#news-ticker {
+  position: fixed;
+  top: 50px; /* Places it right below the header */
+  width: 100%;
+  background-color: #333;
+  color: #fff;
+  font-size: 18px;
+  padding: 10px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  z-index: 1000; /* Lower than header */
+}
+
+/* News ticker scrolling effect */
+#ticker-text {
+  display: inline-block;
+  animation: ticker-scroll 10s linear infinite;
+}
+
+@keyframes ticker-scroll {
+  0% {
+      transform: translateX(100%);
+  }
+  100% {
+      transform: translateX(-100%);
+  }
+}
+.light-mode {
+  background: #fff;
+  color: #000;
+}
+
+.light-mode .container {
+  background: #ddd;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.light-mode h1, .light-mode h2 {
+  color: #008000;
+}
+
+.light-mode button {
+  background-color: #008000;
+  color: #fff;
+}
+
+.light-mode table th,
+.light-mode table td {
+  background:#fff;
+  color: #000;
+}
+
+.light-mode #companyTable tr:hover,
+.light-mode #portfolioTable tr:hover {
+  background-color: #008000;
+  color: #fff;
+}
+#portfolio-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: bold;
+}
+
+#portfolio-summary span {
+  color: white;
+}
+.profit {
+  color: green !important;
+  font-weight: bold;
+}
+
+.loss {
+  color: red !important;
+  font-weight: bold;
+}
+/* Profile Button - Move to Leftmost Corner */
+.profile-btn {
+  position: absolute;
+  left: 10px; /* Stick to the leftmost corner */
+  top: 50%;
+  transform: translateY(-50%); /* Center vertically */
+  padding: 10px 15px;
+  background-color: #0f0 !important; /* Green background */
+  color: black !important; /* Set text color to black for visibility */
+  border-radius: 5px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer; /* Makes it clickable */
+  transition: 0.3s;
+}
+
+.profile-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Profile Dropdown */
+.profile-dropdown {
+  position: absolute;
+  left: 10px; /* Align with profile button */
+  top: 50px;
+  background: #222; /* Dark background */
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  display: none;
+  width: 250px;
+  text-align: left;
+  font-size: 16px;
+}
+
+/* Show dropdown when active */
+.profile-dropdown.show {
+  display: block;
+}
+
+/* Profile Text */
+.profile-dropdown p {
+  margin: 5px 0;
+  font-size: 14px;
+  font-weight: bold;
+  opacity: 1;
+  color: black;
+}
+.chat-button {
+  position: fixed;
+  bottom: 20px;  /* Adjust the distance from the bottom */
+  left: 20px;    /* Adjust the distance from the left */
+  padding: 10px 20px;
+  background-color: #0f0 !important;  /* Green background */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.chat-button:hover {
+  background-color: #0f0;  /* Darker green on hover */
+}
+#center-container {
+  height: 100vh;                /* Full height of the screen */
+  display: flex;                /* Flexbox to center */
+  justify-content: center;      /* Center horizontally */
+  align-items: center;          /* Center vertically */
+}
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+      width: 100%;
+      padding: 10px;
+  }
+
+  table, th, td {
+      font-size: 14px;
+  }
+
+  button {
+      font-size: 14px;
+      padding: 8px 12px;
+  }
+
+  .chat-container {
+      width: 90%;
+  }
+}
+
+@media (max-width: 480px) {
+  table, th, td {
+      font-size: 12px;
+  }
+
+  button {
+      font-size: 12px;
+      padding: 6px 10px;
+  }
+
+  .chat-container {
+      bottom: 10px;
+      right: 10px;
+  }
+}

@@ -1,0 +1,91 @@
+/* Center the Chat Container */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #121212;
+}
+
+/* Chat Container */
+.chat-container {
+    width: 90vw;
+    max-width: 600px;
+    background: #222;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 255, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+}
+
+/* Chat Header */
+.chat-header {
+    color: #0f0;
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Messages Box */
+.chat-box {
+    height: 350px;
+    overflow-y: auto;
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+/* Input Field */
+.chat-input {
+    width: calc(100% - 20px);
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    margin-top: 15px;
+    background-color: #333;
+    color: #fff;
+    font-size: 16px;
+}
+
+/* Send Button */
+.send-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #0f0;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.send-btn:hover {
+    background-color: #00cc00;
+}
+.chat-button {
+    position: fixed;  /* Fixes position on screen */
+    bottom: 10px;     /* Moves to the bottom */
+    left: 10px;       /* Moves to the left-most side */
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #0f0;
+    color: black;
+    border: none;
+    align-self: flex-start !important;  /* Override flexbox alignment */
+    margin-left: auto;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 9999; /* Ensures it stays on top */
+}
+
+.chat-button:hover {
+    background-color: #00cc00;
+}

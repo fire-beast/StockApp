@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BackTest Nifty50 on our Algorithm!</title>
+  <style>
+    /* General Layout */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #4CAF50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 600px;
+      margin: 30px auto;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Input Fields */
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #4CAF50;
+      box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+    }
+
+    /* Button Styling */
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    /* Results Styling */
+    #output {
+      background-color: #f1f1f1;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 20px;
+      border: 1px solid #ddd;
+    }
+
+    #output h3, #output h4 {
+      color: #4CAF50;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    li {
+      background: #e8f5e9;
+      margin: 5px 0;
+      padding: 10px;
+      border-left: 4px solid #4CAF50;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Algorithmic Trading BackTest</header>
+
+  <div class="container">
+    <h2>BackTest Nifty50 date - 7th feb 2024 to 7th feb 2025</h2>
+
+    <label>Short SMA Period:</label>
+    <input type="number" id="smaShort" placeholder="e.g., 5" required>
+
+    <label>Long SMA Period:</label>
+    <input type="number" id="smaLong" placeholder="e.g., 22" required>
+
+    <label>RSI Period:</label>
+    <input type="number" id="rsiPeriod" placeholder="e.g., 10" required>
+
+    <label>RSI Overbought:</label>
+    <input type="number" id="rsiOverbought" placeholder="e.g., 70" required>
+
+    <label>RSI Oversold:</label>
+    <input type="number" id="rsiOversold" placeholder="e.g., 15" required>
+
+    <label>ATR Period:</label>
+    <input type="number" id="atrPeriod" placeholder="e.g., 10" required>
+
+    <label>Trailing Stop Loss (%):</label>
+    <input type="number" id="trailingStop" placeholder="e.g., 1" step="0.01" required>
+
+    <label>Leverage:</label>
+    <input type="number" id="leverage" placeholder="e.g., 6" required>
+    <label for="initialInvestment">Initial Investment (in ₹):</label>
+<input type="number" id="initialInvestment" placeholder="Enter initial investment" />
+
+    <button id="runAlgo">Run Algorithm</button>
+
+    <div id="output"></div>
+  </div>
+
+  <script src="testalgo.js"></script>
+</body>
+</html>

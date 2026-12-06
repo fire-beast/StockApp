@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Market Simulator</title>
+    <link rel="stylesheet" href="css/index.css">
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://cdn.canvasjs.com/canvasjs.min.js"></script>
+    <script src="js/app.js" defer></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: #333;
+            padding: 10px 0;
+            text-align: center;
+            z-index: 1000;
+        }
+        .navbar a {
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .navbar a:hover {
+            background-color: #575757;
+        }
+        .section {
+            height: 100vh;
+            padding: 100px 20px;
+        }
+        #home { background-color: lightblue; }
+        #market { background-color: lightcoral; }
+        #portfolio { background-color: lightgreen; }
+        #contact { background-color: lightyellow; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="#home">Home</a>
+        <a href="#market">Market</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+    </div>
+    
+    <div id="home" class="section">
+        <h1>Home</h1>
+        <div class="header">
+            <div id="portfolio-summary">
+                <span>Total Invested: <span id="total-invested">₹0</span></span> |
+                <span>Current P&L: <span id="current-pnl" style="color: green;">₹0</span></span> |
+            </div>
+            <div id="profileButton" class="profile-btn">Profile</div>
+            <div id="profileDropdown" class="profile-dropdown">
+                <p id="profileUsername"></p>
+                <p id="profileEmail"></p>
+            </div>
+            <div id="availableCash">Cash: $5000</div>
+            <button id="feeStructbtn">Fee Structure</button>
+            <div id="light-dark"></div>
+        </div>
+    </div>
+    
+    <div id="market" class="section">
+        <h1>Market</h1>
+        <div class="container">
+            <h2>Available Stocks</h2>
+            <table id="companyTable">
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Price</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="availableStocksBody"></tbody>
+            </table>
+            <button id="viewDashboardButton" onclick="window.location.href='dashboard.html'">View Dashboard</button>
+        </div>
+        <div class="container">
+            <label for="companySelect">Select Company for Graph:</label>
+            <select id="companySelect">
+                <option value="">Select a Company</option>
+                <option value="IronOre">IronOre</option>
+                <option value="Vedant Institute">Vedant Institute</option>
+            </select>
+            <button id="showGraph">Show Graph</button>
+            <div id="chartContainer" style="height: 400px; width: 100%;"></div>
+        </div>
+    </div>
+    
+    <div id="portfolio" class="section">
+        <h1>Portfolio</h1>
+        <div class="container">
+            <h2>Your Portfolio</h2>
+            <table id="portfolioTable">
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Quantity</th>
+                        <th>Total Value</th>
+                    </tr>
+                </thead>
+                <tbody id="portfolioBody"></tbody>
+            </table>
+            <button id="checkStrengthButton">Check Portfolio Strength</button>
+            <p id="portfolioStrength"></p>
+        </div>
+    </div>
+    
+    <div id="contact" class="section">
+        <h1>Contact</h1>
+        <p>Get in touch with us.</p>
+    </div>
+
+    <button id="bot-button">Bot</button>
+    <button id="testAlgoBtn">Test Algo</button>
+    <div id="chatbot-container" style="display: none;">
+        <div id="chatbox">
+            <div id="messages"></div>
+        </div>
+        <input type="text" id="user-input" placeholder="Ask about stocks..." autocomplete="off">
+        <button id="send-btn">Send</button>
+    </div>
+
+    <div id="news-ticker" class="ticker">
+        <p id="ticker-text">Loading news...</p>
+    </div>
+    <button onclick="window.location.href='chat.html'" class="chat-button">Open Chat</button>
+    <script src="LightModeToggle.js"></script>
+</body>
+</html>

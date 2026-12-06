@@ -1,0 +1,76 @@
+/* General Styling */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #0b0f1a;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    padding: 20px;
+    font-size: 1.5rem;
+    color: #0f0;
+}
+
+/* Company Cards Grid */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Individual Company Cards */
+.company-card {
+    background: rgba(0, 255, 102, 0.1);
+    padding: 15px;
+    border-radius: 12px;
+    transition: 0.3s;
+    position: relative;
+    box-shadow: 0px 0px 10px rgba(0, 255, 102, 0.3);
+    border: 2px solid #00ff99;
+}
+
+.company-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 0px 20px rgba(0, 255, 102, 0.6);
+}
+
+/* Company Names */
+h2 {
+    color: #0f0;
+    text-shadow: 0px 0px 10px rgba(0, 255, 255, 0.5);
+}
+
+/* Background Animation */
+.background-animation {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('https://i.imgur.com/NWg5Dzi.png') repeat;
+    opacity: 0.1;
+    z-index: -1;
+}
+
+/* Floating Particles */
+.particle {
+    position: fixed;
+    background: #00ffcc;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: float 4s infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}

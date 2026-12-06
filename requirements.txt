@@ -1,0 +1,4 @@
+# Needed by the server (price prediction and strategy backtest)
+pandas
+numpy
+scikit-learn

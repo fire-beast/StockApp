@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/signUp.css">
+  <title>Sign Up Form</title>
+</head>
+<body>
+      <!-- Top Ticker -->
+      <div class="ticker top-ticker">
+        <div class="ticker-wrap">
+            <div class="ticker-item">AAPL ▲ 182.50</div>
+            <div class="ticker-item">TSLA ▼ 780.00</div>
+            <div class="ticker-item">GOOG ▲ 2750.65</div>
+            <div class="ticker-item">MSFT ▲ 320.40</div>
+            <div class="ticker-item">AMZN ▼ 3450.85</div>
+        </div>
+    </div>
+  <section>
+    <div class="signin">
+      <div class="content">
+        <h2>Sign Up</h2>
+        <form id="signupForm" class="form">
+          <div class="inputBox">
+            <input type="text" id="username" name="username" required>
+            <i>Username</i>
+          </div>
+          <div class="inputBox">
+            <input type="password" id="password" name="password" required>
+            <i>Password</i>
+          </div>
+          <div class="inputBox">
+            <input type="email" id="email" name="email" required>
+            <i>Email</i>
+          </div>
+          <div class="inputBox">
+            <input type="submit" value="Sign Up">
+          </div>
+        </form>
+        <p style="text-align: center; margin-top: 15px;color: white;">
+          Already a user? <a href="login.html">Login</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const email = document.getElementById('email').value;
+
+      const formData = { username, password, email };
+
+      fetch('/send-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.message === 'OTP sent') {
+          alert('OTP sent to your email. Please verify.');
+          window.location.href = 'verify-otp.html'; // Redirect to OTP verification page
+        } else {
+          alert(data.message);  // Show error message if OTP sending fails
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred during sign-up');
+      });
+    });
+  </script>
+      <!-- Bottom Ticker -->
+      <div class="ticker bottom-ticker">
+        <div class="ticker-wrap">
+            <div class="ticker-item">GOOGL ▲ 2835.20</div>
+            <div class="ticker-item">TSLA ▼ 765.80</div>
+            <div class="ticker-item">AMZN ▲ 3465.50</div>
+            <div class="ticker-item">MSFT ▼ 315.25</div>
+            <div class="ticker-item">AAPL ▲ 185.00</div>
+        </div>
+    </div>
+</body>
+</html>

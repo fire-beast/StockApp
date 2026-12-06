@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+/* Reset and Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Quicksand', sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #000;
+  color: #fff;
+  line-height: 1.6;
+  padding: 20px;
+  
+}
+
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+header h1 {
+  font-size: 2.5em;
+  color: #0f0;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+main {
+  max-width: 1000px;
+  background: #222;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 6px 15px rgba(0, 255, 0, 0.5);
+  overflow: hidden;
+}
+
+main h2 {
+  font-size: 2em;
+  color: #0f0;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #0f0;
+  padding-bottom: 5px;
+}
+
+main p {
+  margin-bottom: 20px;
+}
+
+main ul, main ol {
+  margin-left: 20px;
+  margin-bottom: 20px;
+}
+
+main ul li, main ol li {
+  margin-bottom: 10px;
+}
+
+main img {
+  width: 100%;
+  height: auto;
+  margin: 20px 0;
+  border-radius: 8px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.8);
+}
+
+footer {
+  text-align: center;
+  margin-top: 20px;
+}
+
+footer p {
+  font-size: 0.9em;
+  color: #aaa;
+}
+
+@media (max-width: 900px) {
+  main {
+    padding: 20px;
+  }
+
+  header h1 {
+    font-size: 2em;
+  }
+
+  main h2 {
+    font-size: 1.8em;
+  }
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.8em;
+  }
+
+  main h2 {
+    font-size: 1.5em;
+  }
+
+  main {
+    padding: 15px;
+  }
+}
